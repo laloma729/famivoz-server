@@ -1,4 +1,4 @@
-name: Validar servidor FamiVoz
+name: Validar servidor y aplicación FamiVoz
 
 on:
   push:
