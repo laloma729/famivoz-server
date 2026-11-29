@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: famivoz-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /ping
+    envVars:
+      - key: CORS_ORIGIN
+        value: https://laloma729.github.io
+      - key: SUPABASE_URL
+        value: https://dhuitxkevbcaatyhfhkh.supabase.co
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
