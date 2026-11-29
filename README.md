@@ -21,13 +21,15 @@ Render asignará una URL HTTPS, por ejemplo `https://famivoz-server.onrender.com
 
 ### Claves VAPID
 
-En un equipo con Node.js ejecuta:
+La clave pública de este proyecto ya está configurada en `config.js` del repositorio web. La clave privada correspondiente se entrega por separado para pegarla únicamente en la variable `VAPID_PRIVATE_KEY` de Render.
+
+Si alguna vez necesitas rotarlas, genera una pareja nueva con:
 
 ```bash
 npx web-push generate-vapid-keys
 ```
 
-Copia **Public Key** en `VAPID_PUBLIC_KEY` y **Private Key** en `VAPID_PRIVATE_KEY` dentro de Render. La clave privada no se copia en el repositorio ni en la aplicación.
+Actualiza la clave pública en `famivoz/config.js` y la privada en Render. Nunca publiques la clave privada en GitHub ni en la aplicación.
 
 ## Almacenamiento persistente
 
