@@ -16,5 +16,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Comprobar sintaxis
+      - name: Comprobar sintaxis del servidor
         run: node --check server.js
+      - name: Comprobar sintaxis de la aplicación web
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/laloma729/famivoz/main/index.html -o /tmp/famivoz-index.html
+          curl -fsSL https://raw.githubusercontent.com/laloma729/famivoz/main/config.js -o /tmp/famivoz-config.js
+          node - <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('/tmp/famivoz-index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
+            .map(match => match[1]).filter(source => source.trim());
+          if (!scripts.length) throw new Error('No se encontró JavaScript dentro de index.html');
+          fs.writeFileSync('/tmp/famivoz-inline.js', scripts.join('\n'));
+          NODE
+          node --check /tmp/famivoz-inline.js
+          node --check /tmp/famivoz-config.js
