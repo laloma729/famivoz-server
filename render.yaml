@@ -14,7 +14,7 @@ services:
       - key: SUPABASE_SECRET_KEY
         sync: false
       - key: VAPID_PUBLIC_KEY
-        sync: false
+        value: BCtIpB32VqzR2jREqGxgB9Fz3zZj6rQhgdJuuzV9PaEHuPGMggDLL1kHHg-Dszkjo6IM2RUSLhkIg6SMnRwtCk0
       - key: VAPID_PRIVATE_KEY
         sync: false
       - key: VAPID_SUBJECT
