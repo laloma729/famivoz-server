@@ -1,8 +1,8 @@
 {
-  "name": "famivoz-server",
+  "name": "jicamavi-server",
   "version": "1.0.0",
   "private": true,
-  "description": "Servidor PeerJS y notificaciones push para FamiVoz",
+  "description": "Servidor PeerJS y notificaciones push para JICAMAVI",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
