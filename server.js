@@ -126,7 +126,7 @@ function validCode(code) {
 
 app.get('/', (_req, res) => {
   res.json({
-    name: 'FamiVoz Server',
+    name: 'JICAMAVI Server',
     status: 'ok',
     peerPath: '/peerjs',
     pushReady,
@@ -185,7 +185,7 @@ app.post('/notify', rateLimit({ max: 30 }), async (req, res) => {
     if (!targets.length) return res.json({ ok: true, sent: 0, message: 'El usuario aún no tiene suscripción' });
 
     const payload = JSON.stringify({
-      title: typeof title === 'string' ? title.slice(0, 80) : 'FamiVoz',
+      title: typeof title === 'string' ? title.slice(0, 80) : 'JICAMAVI',
       body: typeof body === 'string' ? body.slice(0, 180) : 'Tienes una nueva notificación',
       url: typeof url === 'string' && url.startsWith('/') ? url : '/',
       data: data && typeof data === 'object' ? data : {}
@@ -212,7 +212,7 @@ app.post('/notify', rateLimit({ max: 30 }), async (req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`FamiVoz server escuchando en el puerto ${PORT}`);
+  console.log(`JICAMAVI server escuchando en el puerto ${PORT}`);
   console.log(`Origen(es) web permitidos: ${origins.join(', ')}`);
   console.log(`Almacenamiento de suscripciones: ${databaseReady ? 'Supabase' : 'memoria temporal'}`);
 });
